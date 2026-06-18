@@ -227,3 +227,31 @@ Always separate:
 - Use the PDF stem as the note filename unless the user specifies another name.
 - Use Markdown.
 - End the note with a short checklist of unresolved points.
+
+
+## LaTeX formula formatting rules
+
+- Write all mathematical formulas in Markdown-compatible LaTeX.
+- Use inline LaTeX for short formulas, for example `$u \in H^s(\mathbb{R}^d)$`.
+- Use display LaTeX for important equations, theorem assumptions, systems, estimates, and inequalities.
+- Example of a displayed equation:
+
+$$
+\partial_t \rho + \operatorname{div}(\rho u)=0.
+$$
+
+- Use standard LaTeX commands such as `\partial_t`, `\nabla`, `\Delta`, `\operatorname{div}`, `\mathbb{R}`, `\| \cdot \|`, `\lesssim`, and `\infty`.
+- For equation systems, use `aligned` or `cases`.
+- Example of an equation system:
+
+$$
+\begin{cases}
+\partial_t \rho + \operatorname{div}(\rho u)=0,\\
+\partial_t(\rho u)+\operatorname{div}(\rho u\otimes u)+\nabla p
+=\operatorname{div}\mathbb{S}.
+\end{cases}
+$$
+
+- Do not leave important formulas in plain text if they can be reliably reconstructed.
+- If the PDF extraction corrupts a formula and the correct LaTeX form cannot be verified, write `[formula extraction unclear]` and include the page number when possible.
+- Do not guess complicated formulas, parameter ranges, or estimates from context. Only write LaTeX formulas that are supported by the extracted text or clearly visible in the PDF.
